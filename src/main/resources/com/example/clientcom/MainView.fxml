@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.clientcom.MainController">
+
+    <!-- TOP: barre outils -->
+    <top>
+        <HBox spacing="12" styleClass="toolbar">
+            <padding><Insets top="8" right="12" bottom="8" left="12"/></padding>
+
+            <ImageView fitHeight="28" fitWidth="28" preserveRatio="true">
+                <image><Image url="@images/icon-user.png"/></image>
+            </ImageView>
+
+            <TextField fx:id="searchField" promptText="Rechercher (nom, prénom, email)…" HBox.hgrow="ALWAYS" styleClass="field"/>
+            <Button text="Chercher" onAction="#onSearch" styleClass="btn btn-primary"/>
+
+            <Separator orientation="VERTICAL"/>
+
+            <ChoiceBox fx:id="categorieChoice"/>
+            <Button text="Par catégorie" onAction="#onSearchByCategorie" styleClass="btn"/>
+
+            <TextField fx:id="domaineField" promptText="Domaine (ex: IA)" styleClass="field"/>
+            <Button text="Professeurs par domaine" onAction="#onSearchByDomaine" styleClass="btn"/>
+        </HBox>
+    </top>
+
+    <!-- CENTER: tableau -->
+    <center>
+        <VBox spacing="10" padding="12">
+            <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colMatricule" text="Matricule" prefWidth="110"/>
+                    <TableColumn fx:id="colNom" text="Nom" prefWidth="140"/>
+                    <TableColumn fx:id="colPrenom" text="Prénom" prefWidth="140"/>
+                    <TableColumn fx:id="colCategorie" text="Catégorie" prefWidth="130"/>
+                    <TableColumn fx:id="colEmail" text="Email" prefWidth="220"/>
+                    <TableColumn fx:id="colPhone" text="Téléphone" prefWidth="130"/>
+                    <TableColumn fx:id="colDomaine" text="Domaine" prefWidth="160"/>
+                </columns>
+            </TableView>
+            <Label fx:id="statusLabel" text="" style="-fx-text-fill:#6b7a90;"/>
+        </VBox>
+    </center>
+</BorderPane>

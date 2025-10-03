@@ -1,49 +1,91 @@
 package com.example.clientcom;
 
-
+import com.example.clientcom.dto.ClientRequest;
+import com.example.clientcom.dto.ClientResponse;
+import com.google.gson.Gson;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
-import javafx.scene.control.Alert;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.stage.Stage;
 
 public class LoginController {
 
-    @FXML
-    private TextField serverField;
+    @FXML private TextField serverField;
+    @FXML private PasswordField adminPasswordField;
 
-    @FXML
-    private PasswordField adminPasswordField;
+    private final Gson gson = new Gson();
 
     @FXML
     public void initialize() {
-        // Valeur par défaut
         serverField.setText("localhost:5000");
     }
 
     @FXML
     private void onUserConnect() {
-        String server = serverField.getText();
-        showAlert("Connexion utilisateur", "Tentative de connexion au serveur: " + server);
-        // TODO: ouvrir MainView.fxml
+        runBg(() -> {
+            try {
+                ApiClient.connect(serverField.getText());
+                openScene("MainView.fxml", "Annuaire — Utilisateur");
+            } catch (Exception e) {
+                alert("Connexion", "Impossible de se connecter : " + e.getMessage(), Alert.AlertType.ERROR);
+            }
+        });
     }
 
     @FXML
     private void onAdminConnect() {
         String pwd = adminPasswordField.getText();
-        if ("admin123".equals(pwd)) {
-            showAlert("Connexion admin", "Mot de passe correct → ouverture AdminView");
-            // TODO: ouvrir AdminView.fxml
-        } else {
-            showAlert("Erreur", "Mot de passe administrateur incorrect !");
-        }
+        runBg(() -> {
+            try {
+                ApiClient.connect(serverField.getText());
+                // Auth admin
+                String payload = gson.toJson(new AuthPayload(pwd));
+                ClientRequest req = new ClientRequest("POST", "{\"op\":\"AUTH\",\"password\":\"" + pwd + "\"}");
+                ClientResponse resp = ApiClient.get().send(req);
+
+                if ("OK".equals(resp.getStatus()) && "ADMIN".equals(resp.getData())) {
+                    openScene("MainView.fxml", "Annuaire — Administrateur"); // on commencera par Main; AdminView après
+                    // plus tard: openScene("AdminView.fxml", "Annuaire — Administrateur")
+                } else {
+                    alert("Admin", "Mot de passe incorrect.", Alert.AlertType.ERROR);
+                }
+            } catch (Exception e) {
+                alert("Connexion", "Erreur : " + e.getMessage(), Alert.AlertType.ERROR);
+            }
+        });
     }
 
-    private void showAlert(String title, String msg) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(msg);
-        alert.showAndWait();
+    // ——— utils ———
+    private void runBg(Runnable r) { new Thread(r).start(); }
+
+    private void openScene(String fxml, String title) throws Exception {
+        Platform.runLater(() -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
+                Scene scene = new Scene(loader.load(), 1000, 680);
+                scene.getStylesheets().add(getClass().getResource("/com/example/clientcom/css/app.css").toExternalForm());
+                Stage st = (Stage) serverField.getScene().getWindow();
+                st.setTitle(title);
+                st.setScene(scene);
+                st.show();
+            } catch (Exception ex) {
+                alert("UI", "Chargement UI : " + ex.getMessage(), Alert.AlertType.ERROR);
+            }
+        });
     }
+
+    private void alert(String title, String msg, Alert.AlertType type) {
+        Platform.runLater(() -> {
+            Alert a = new Alert(type);
+            a.setTitle(title);
+            a.setHeaderText(null);
+            a.setContentText(msg);
+            a.showAndWait();
+        });
+    }
+
+    // payload facultatif (pour exemple)
+    private record AuthPayload(String password) {}
 }
-

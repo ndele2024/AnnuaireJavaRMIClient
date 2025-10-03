@@ -5,53 +5,58 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.example.clientcom.LoginController"
-            prefWidth="600" prefHeight="400"
-            style="-fx-background-color: linear-gradient(to bottom, #e8f5e9, #ffffff);">
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.clientcom.LoginController"
+           style="-fx-background-color: linear-gradient(to bottom right, #f5f5f5, #e0e0e0);">
 
-    <!-- Haut : Logo + titre -->
-    <top>
-        <VBox alignment="CENTER" spacing="10">
-            <padding>
-                <Insets top="20" right="20" bottom="20" left="20"/>
-            </padding>
+    <!-- Carte centrée -->
+    <BorderPane maxWidth="750" maxHeight="420"
+                style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 15, 0, 0, 5);">
 
-            <ImageView fitHeight="120" fitWidth="120" preserveRatio="true">
-                <image>
-                    <Image url="@../images/logo.png"/>
-                </image>
-            </ImageView>
-            <Label text="ANNUAIRE UQTR"
-                   style="-fx-font-family: 'Nunito'; -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2e7d32;"/>
-        </VBox>
-    </top>
+        <center>
+            <HBox spacing="0">
 
-    <!-- Centre : Formulaire connexion -->
-    <center>
-        <VBox alignment="CENTER" spacing="15">
-            <TextField fx:id="serverField" promptText="Adresse du serveur (ex: localhost:5000)"
-                       style="-fx-font-family: 'Nunito'; -fx-background-radius: 20; -fx-padding: 8;"/>
+                <!-- Partie gauche : logo -->
+                <VBox alignment="CENTER" prefWidth="300" style="-fx-padding: 20;">
+                    <ImageView fitHeight="180" fitWidth="180" preserveRatio="true">
+                        <image>
+                            <Image url="@../images/logo.png"/>
+                        </image>
+                    </ImageView>
+                </VBox>
 
-            <Button text="Connexion utilisateur"
-                    fx:id="userButton"
-                    style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 20; -fx-font-family: 'Nunito'; -fx-font-size: 14px;"/>
+                <!-- Séparateur vertical -->
+                <Pane style="-fx-background-color: #e0e0e0; -fx-pref-width: 1;"/>
 
-            <PasswordField fx:id="adminPasswordField" promptText="Mot de passe administrateur"
-                           style="-fx-font-family: 'Nunito'; -fx-background-radius: 20; -fx-padding: 8;"/>
+                <!-- Partie droite : formulaire -->
+                <VBox alignment="CENTER" spacing="18" prefWidth="450">
+                    <padding>
+                        <Insets top="30" right="40" bottom="30" left="40"/>
+                    </padding>
 
-            <Button text="Connexion administrateur"
-                    fx:id="adminButton"
-                    style="-fx-background-color: #1E88E5; -fx-text-fill: white; -fx-background-radius: 20; -fx-font-family: 'Nunito'; -fx-font-size: 14px;"/>
-        </VBox>
-    </center>
+                    <Label text="Bienvenue dans l'annuaire"
+                           style="-fx-font-family: 'Nunito Regular'; -fx-font-size: 22px; -fx-text-fill: #333; -fx-font-weight: bold;"/>
 
-    <!-- Bas : Copyright -->
-    <bottom>
-        <Label text="Université du Québec à Trois-Rivières © 2025"
-               style="-fx-font-family: 'Nunito'; -fx-font-size: 12px; -fx-text-fill: #666;"
-               BorderPane.alignment="CENTER"/>
-    </bottom>
-</BorderPane>
+                    <TextField fx:id="serverField" promptText="Adresse du serveur (ex: localhost:5000)"
+                               maxWidth="320"
+                               style="-fx-font-family: 'Nunito Regular'; -fx-background-radius: 25; -fx-padding: 10; -fx-background-color: #fafafa; -fx-border-color: #ccc; -fx-border-radius: 25;"/>
+
+                    <Button text="Connexion utilisateur"
+                            fx:id="userButton"
+                            maxWidth="220"
+                            style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 25; -fx-font-size: 14px; -fx-cursor: hand;"/>
+
+                    <PasswordField fx:id="adminPasswordField" promptText="Mot de passe administrateur"
+                                   maxWidth="320"
+                                   style="-fx-font-family: 'Nunito Regular'; -fx-background-radius: 25; -fx-padding: 10; -fx-background-color: #fafafa; -fx-border-color: #ccc; -fx-border-radius: 25;"/>
+
+                    <Button text="Connexion administrateur"
+                            fx:id="adminButton"
+                            maxWidth="240"
+                            style="-fx-background-color: #1E88E5; -fx-text-fill: white; -fx-background-radius: 25; -fx-font-size: 14px; -fx-cursor: hand;"/>
+                </VBox>
+            </HBox>
+        </center>
+    </BorderPane>
+</StackPane>

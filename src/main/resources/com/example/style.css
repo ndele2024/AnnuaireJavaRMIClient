@@ -1,0 +1,17 @@
+.root {
+    -fx-font-family: "Nunito";
+}
+
+/* Boutons verts par défaut */
+.button {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-font-size: 14px;
+}
+
+/* Labels par défaut */
+.label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #2e7d32;
+}

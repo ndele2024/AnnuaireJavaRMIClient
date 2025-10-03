@@ -1,0 +1,43 @@
+/* Toute l'application utilise Nunito */
+.root {
+    -fx-font-family: "Nunito Regular";
+    -fx-background-color: linear-gradient(to bottom, #e8f5e9, #ffffff);
+}
+
+/* Boutons verts par défaut */
+.button {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-font-size: 14px;
+}
+
+/* Bouton admin (id = adminButton dans FXML) */
+#adminButton {
+    -fx-background-color: #1E88E5;
+}
+
+/* Champs texte */
+.text-field, .password-field {
+    -fx-background-radius: 20;
+    -fx-padding: 8;
+}
+
+/* Labels par défaut */
+.label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #2e7d32;
+}
+
+/* Label du titre */
+.title-label {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e7d32;
+}
+
+/* Copyright */
+#footerLabel {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666;
+}

@@ -10,6 +10,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+import java.util.Objects;
+
 public class LoginController {
 
     @FXML private TextField serverField;
@@ -60,21 +62,27 @@ public class LoginController {
     // ——— utils ———
     private void runBg(Runnable r) { new Thread(r).start(); }
 
-    private void openScene(String fxml, String title) throws Exception {
+    private void openScene(String fxml, String title) {
         Platform.runLater(() -> {
             try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
+                FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource(fxml));
                 Scene scene = new Scene(loader.load(), 1000, 680);
-                scene.getStylesheets().add(getClass().getResource("/com/example/clientcom/css/app.css").toExternalForm());
+                scene.getStylesheets().add(
+                        Objects.requireNonNull(
+                                getClass().getResource("/com/example/clientcom/style.css")
+                        ).toExternalForm()
+                );
                 Stage st = (Stage) serverField.getScene().getWindow();
                 st.setTitle(title);
                 st.setScene(scene);
                 st.show();
             } catch (Exception ex) {
                 alert("UI", "Chargement UI : " + ex.getMessage(), Alert.AlertType.ERROR);
+                ex.printStackTrace(); // 👈 ajoute ça pour voir l’exception exacte
             }
         });
     }
+
 
     private void alert(String title, String msg, Alert.AlertType type) {
         Platform.runLater(() -> {

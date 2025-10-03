@@ -12,13 +12,20 @@
     <!-- TOP: barre outils -->
     <top>
         <HBox spacing="12" styleClass="toolbar">
-            <padding><Insets top="8" right="12" bottom="8" left="12"/></padding>
+            <padding>
+                <Insets top="8" right="12" bottom="8" left="12"/>
+            </padding>
 
             <ImageView fitHeight="28" fitWidth="28" preserveRatio="true">
-                <image><Image url="@images/icon-user.png"/></image>
+                <image>
+                    <Image url="@../images/icon-user.png"/>
+                </image>
             </ImageView>
 
-            <TextField fx:id="searchField" promptText="Rechercher (nom, prénom, email)…" HBox.hgrow="ALWAYS" styleClass="field"/>
+            <TextField fx:id="searchField"
+                       promptText="Rechercher (nom, prénom, email)…"
+                       HBox.hgrow="ALWAYS"
+                       styleClass="field"/>
             <Button text="Chercher" onAction="#onSearch" styleClass="btn btn-primary"/>
 
             <Separator orientation="VERTICAL"/>
@@ -33,7 +40,11 @@
 
     <!-- CENTER: tableau -->
     <center>
-        <VBox spacing="10" padding="12">
+        <VBox spacing="10">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+
             <TableView fx:id="table" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colMatricule" text="Matricule" prefWidth="110"/>
@@ -45,6 +56,7 @@
                     <TableColumn fx:id="colDomaine" text="Domaine" prefWidth="160"/>
                 </columns>
             </TableView>
+
             <Label fx:id="statusLabel" text="" style="-fx-text-fill:#6b7a90;"/>
         </VBox>
     </center>

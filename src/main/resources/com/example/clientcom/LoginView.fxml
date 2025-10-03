@@ -44,6 +44,7 @@
 
                     <Button text="Connexion utilisateur"
                             fx:id="userButton"
+                            onAction="#onUserConnect"
                             maxWidth="220"
                             style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 25; -fx-font-size: 14px; -fx-cursor: hand;"/>
 
@@ -53,8 +54,10 @@
 
                     <Button text="Connexion administrateur"
                             fx:id="adminButton"
+                            onAction="#onAdminConnect"
                             maxWidth="240"
                             style="-fx-background-color: #1E88E5; -fx-text-fill: white; -fx-background-radius: 25; -fx-font-size: 14px; -fx-cursor: hand;"/>
+
                 </VBox>
             </HBox>
         </center>

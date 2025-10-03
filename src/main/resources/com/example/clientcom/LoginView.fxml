@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.clientcom.LoginController"
+            prefWidth="600" prefHeight="400"
+            style="-fx-background-color: linear-gradient(to bottom, #e8f5e9, #ffffff);">
+
+    <!-- Haut : Logo + titre -->
+    <top>
+        <VBox alignment="CENTER" spacing="10">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <ImageView fitHeight="120" fitWidth="120" preserveRatio="true">
+                <image>
+                    <Image url="@../images/logo.png"/>
+                </image>
+            </ImageView>
+            <Label text="ANNUAIRE UQTR"
+                   style="-fx-font-family: 'Nunito'; -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2e7d32;"/>
+        </VBox>
+    </top>
+
+    <!-- Centre : Formulaire connexion -->
+    <center>
+        <VBox alignment="CENTER" spacing="15">
+            <TextField fx:id="serverField" promptText="Adresse du serveur (ex: localhost:5000)"
+                       style="-fx-font-family: 'Nunito'; -fx-background-radius: 20; -fx-padding: 8;"/>
+
+            <Button text="Connexion utilisateur"
+                    fx:id="userButton"
+                    style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 20; -fx-font-family: 'Nunito'; -fx-font-size: 14px;"/>
+
+            <PasswordField fx:id="adminPasswordField" promptText="Mot de passe administrateur"
+                           style="-fx-font-family: 'Nunito'; -fx-background-radius: 20; -fx-padding: 8;"/>
+
+            <Button text="Connexion administrateur"
+                    fx:id="adminButton"
+                    style="-fx-background-color: #1E88E5; -fx-text-fill: white; -fx-background-radius: 20; -fx-font-family: 'Nunito'; -fx-font-size: 14px;"/>
+        </VBox>
+    </center>
+
+    <!-- Bas : Copyright -->
+    <bottom>
+        <Label text="Université du Québec à Trois-Rivières © 2025"
+               style="-fx-font-family: 'Nunito'; -fx-font-size: 12px; -fx-text-fill: #666;"
+               BorderPane.alignment="CENTER"/>
+    </bottom>
+</BorderPane>

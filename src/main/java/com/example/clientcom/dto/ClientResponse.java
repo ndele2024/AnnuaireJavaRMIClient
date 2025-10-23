@@ -1,9 +1,27 @@
 package com.example.clientcom.dto;
 
 public class ClientResponse {
-    private String status; // "OK" ou "ERROR"
-    private String data;   // payload JSON ou message
+    public String type; // "OK" ou "ERROR"
+    public String data;   // payload JSON ou message
 
-    public String getStatus() { return status; }
+    public ClientResponse() {
+    }
+
+    public ClientResponse(String type, String data) {
+        this.type = type;
+        this.data = data;
+    }
+
+    public String getType() { return type; }
     public String getData() { return data; }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public void setData(String data) {
+        this.data = data;
+    }
+
+
 }

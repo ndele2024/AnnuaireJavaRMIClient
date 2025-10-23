@@ -1,5 +1,6 @@
-package com.example.clientcom;
+package com.example.clientcom.controller;
 
+import com.example.clientcom.ApiClient;
 import com.example.clientcom.dto.ClientRequest;
 import com.example.clientcom.dto.ClientResponse;
 import com.example.clientcom.model.PersonnelModel;
@@ -25,6 +26,8 @@ public class MainController {
 
     private final Gson gson = new Gson();
     private final Type listType = new TypeToken<List<Map<String, Object>>>(){}.getType();
+
+    private ApiClient apiClient = new ApiClient();
 
     @FXML
     public void initialize() {
@@ -75,10 +78,9 @@ public class MainController {
 
     // ——— utils ———
     private void sendAndFill(ClientRequest req) {
-        runBg(() -> {
             try {
-                ClientResponse resp = ApiClient.get().send(req);
-                if (!"OK".equals(resp.getStatus())) {
+                ClientResponse resp = apiClient.send(req);
+                if (!"OK".equals(resp.getType())) {
                     setStatus("Erreur: " + resp.getData());
                     return;
                 }
@@ -115,10 +117,8 @@ public class MainController {
             } catch (Exception e) {
                 setStatus("Erreur réseau : " + e.getMessage());
             }
-        });
     }
 
-    private void runBg(Runnable r) { new Thread(r).start(); }
 
     private void setStatus(String s) { Platform.runLater(() -> statusLabel.setText(s)); }
 

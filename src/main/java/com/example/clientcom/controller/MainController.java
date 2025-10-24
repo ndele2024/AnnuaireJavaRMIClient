@@ -1,9 +1,10 @@
 package com.example.clientcom.controller;
 
-import com.example.clientcom.ApiClient;
-import com.example.clientcom.dto.ClientRequest;
-import com.example.clientcom.dto.ClientResponse;
-import com.example.clientcom.model.PersonnelModel;
+import com.example.clientcom.model.RequestType;
+import com.example.clientcom.service.ApiClient;
+import com.example.clientcom.model.ClientRequest;
+import com.example.clientcom.model.ClientResponse;
+import com.example.clientcom.model.Membre;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import javafx.application.Platform;
@@ -20,8 +21,8 @@ public class MainController {
 
     @FXML private TextField searchField, domaineField;
     @FXML private ChoiceBox<String> categorieChoice;
-    @FXML private TableView<PersonnelModel> table;
-    @FXML private TableColumn<PersonnelModel,String> colMatricule, colNom, colPrenom, colCategorie, colEmail, colPhone, colDomaine;
+    @FXML private TableView<Membre> table;
+    @FXML private TableColumn<Membre,String> colId, colNom, colPrenom, colCategorie, colEmail, colMatricule, colPhone, colDomaine;
     @FXML private Label statusLabel;
 
     private final Gson gson = new Gson();
@@ -45,7 +46,7 @@ public class MainController {
         // style "liste rouge" : n'affiche que Nom/Prénom, grise la ligne
         table.setRowFactory(tv -> new TableRow<>() {
             @Override
-            protected void updateItem(PersonnelModel item, boolean empty) {
+            protected void updateItem(Membre item, boolean empty) {
                 super.updateItem(item, empty);
                 if (empty || item == null) {
                     setStyle("");
@@ -61,38 +62,39 @@ public class MainController {
     @FXML
     private void onSearch() { // GET FIND
         String q = safe(searchField.getText());
-        sendAndFill(new ClientRequest("GET", "{\"op\":\"FIND\",\"q\":\"" + q + "\"}"));
+        sendAndFill(new ClientRequest(RequestType.GET, "{\"op\":\"FIND\",\"q\":\"" + q + "\"}"));
     }
 
     @FXML
     private void onSearchByCategorie() { // GET CAT
         String cat = categorieChoice.getValue();
-        sendAndFill(new ClientRequest("GET", "{\"op\":\"CAT\",\"categorie\":\"" + cat + "\"}"));
+        sendAndFill(new ClientRequest(RequestType.GET, "{\"op\":\"CAT\",\"categorie\":\"" + cat + "\"}"));
     }
 
     @FXML
     private void onSearchByDomaine() { // GET DOMAIN (prof uniquement côté serveur)
         String d = safe(domaineField.getText());
-        sendAndFill(new ClientRequest("GET", "{\"op\":\"DOMAIN\",\"q\":\"" + d + "\"}"));
+        sendAndFill(new ClientRequest(RequestType.GET, "{\"op\":\"DOMAIN\",\"q\":\"" + d + "\"}"));
     }
 
     // ——— utils ———
     private void sendAndFill(ClientRequest req) {
             try {
                 ClientResponse resp = apiClient.send(req);
-                if (!"OK".equals(resp.getType())) {
+                if (!"OK".equals(resp.getType().toString())) {
                     setStatus("Erreur: " + resp.getData());
                     return;
                 }
                 List<Map<String,Object>> raw = gson.fromJson(resp.getData(), listType);
-                List<PersonnelModel> list = new ArrayList<>();
+                List<Membre> list = new ArrayList<>();
                 for (Map<String,Object> m : raw) {
-                    PersonnelModel p = new PersonnelModel();
-                    setStr(p.matriculeProperty(), m.get("matricule"));
+                    Membre p = new Membre();
+                    setStr(p.idProperty(),        m.get("id"));
                     setStr(p.nomProperty(),       m.get("nom"));
                     setStr(p.prenomProperty(),    m.get("prenom"));
                     setStr(p.categorieProperty(), m.get("categorie"));
                     setStr(p.emailProperty(),     m.get("email"));
+                    setStr(p.matriculeProperty(), m.get("matricule"));
                     setStr(p.phoneProperty(),     m.get("phone"));
                     setStr(p.domaineProperty(),   m.get("domaine"));
                     Object r = m.get("rouge");

@@ -1,21 +1,21 @@
-package com.example.clientcom.dto;
+package com.example.clientcom.model;
 
 public class ClientRequest {
-    public String type; // "GET", "POST", "PUT", "DELETE"
+    public RequestType type; // "GET", "POST", "PUT", "DELETE"
     public String data; // JSON stringifié (ton protocole)
 
-    public ClientRequest(String type, String data) {
+    public ClientRequest(RequestType type, String data) {
         this.type = type;
         this.data = data;
     }
 
     public ClientRequest(){}
 
-    public String getType() {
+    public RequestType getType() {
         return type;
     }
 
-    public void setType(String type) {
+    public void setType(RequestType type) {
         this.type = type;
     }
 

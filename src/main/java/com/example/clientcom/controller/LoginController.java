@@ -1,9 +1,9 @@
 package com.example.clientcom.controller;
 
-import com.example.clientcom.ApiClient;
+import com.example.clientcom.service.ApiClient;
 import com.example.clientcom.HelloApplication;
-import com.example.clientcom.dto.ClientRequest;
-import com.example.clientcom.dto.ClientResponse;
+import com.example.clientcom.model.ClientRequest;
+import com.example.clientcom.model.ClientResponse;
 import com.google.gson.Gson;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -68,10 +68,10 @@ public class LoginController {
                 apiClient.connect(serverField.getText());
                 // Auth admin
                 //String payload = gson.toJson(new AuthPayload(pwd));
-                ClientRequest req = new ClientRequest("POST", "{\"op\":\"AUTH\",\"password\":\"" + pwd + "\"}");
+                ClientRequest req = apiClient.postAuth(pwd);
                 ClientResponse resp = apiClient.send(req);
 
-                if ("OK".equals(resp.getType()) && "ADMIN".equals(resp.getData())) {
+                if ("OK".equals(resp.getType().toString()) && "ADMIN".equals(resp.getData())) {
                     openScene("MainView.fxml", "Annuaire — Administrateur"); // on commencera par Main; AdminView après
                     // plus tard: openScene("AdminView.fxml", "Annuaire — Administrateur")
                 } else {

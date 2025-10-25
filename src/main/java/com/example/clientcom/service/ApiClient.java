@@ -12,10 +12,24 @@ import java.util.Map;
 
 public class ApiClient {
 
+    //singleton unique et partagé pa tous les controleur
+    private static ApiClient instance;
+    private static boolean isConnect = false;
     private Socket socket;
     private BufferedReader in;
     private PrintWriter out;
     private final Gson gson = new Gson();
+
+    public static synchronized ApiClient getInstance() {
+        if (instance == null) {
+            instance = new ApiClient();
+        }
+        return instance;
+    }
+
+    public static boolean getIsConnect() {
+        return isConnect;
+    }
 
     public void connect(String hostAndPort) throws IOException {
         String host = null;
@@ -28,6 +42,7 @@ public class ApiClient {
             host = hostAndPort.trim();
         }
         socket = new Socket(host, port);
+        isConnect = true;
         in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         out = new PrintWriter(new OutputStreamWriter(socket.getOutputStream()), true);
         // Lis la réponse de bienvenue envoyée par ton serveur
@@ -49,6 +64,7 @@ public class ApiClient {
 
     public void close() throws IOException {
         socket.close();
+        isConnect = false;
     }
 
     public ClientRequest getFind(String q) {
@@ -69,6 +85,11 @@ public class ApiClient {
     public ClientRequest postAuth(String pwd) {
         Map<String,Object> data = Map.of("op","AUTH","password", pwd);
         return make(RequestType.POST, data);
+    }
+
+    public ClientRequest postQuit() {
+        Map<String,Object> data = Map.of("op","QUIT");
+        return make(RequestType.DISCONNECT, data);
     }
 
     public ClientRequest postAdd(String prenom, String nom, String categorie, String email, String phone, String domaine) {

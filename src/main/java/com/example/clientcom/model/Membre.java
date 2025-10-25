@@ -13,7 +13,7 @@ public class Membre {
     private final StringProperty domaine = new SimpleStringProperty();
     private final BooleanProperty rouge = new SimpleBooleanProperty(false);
 
-    public StringProperty idProperty() { return matricule; }
+    public StringProperty idProperty() { return id; }
     public StringProperty nomProperty() { return nom; }
     public StringProperty prenomProperty() { return prenom; }
     public StringProperty categorieProperty() { return categorie; }

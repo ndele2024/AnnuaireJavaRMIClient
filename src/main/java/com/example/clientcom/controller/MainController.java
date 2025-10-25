@@ -53,7 +53,7 @@ public class MainController {
                 if (empty || item == null) {
                     setStyle("");
                 } else if (item.rougeProperty().get()) {
-                    setStyle("-fx-background-color: #ffecec;");
+                    setStyle("-fx-background-color: #ffecec; -fx-text-fill: red;");
                 } else {
                     setStyle("");
                 }

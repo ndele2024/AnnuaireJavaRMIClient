@@ -59,6 +59,7 @@ public class MainController {
                 }
             }
         });
+        sendAndFill(apiClient.getFind(""));
     }
 
     @FXML

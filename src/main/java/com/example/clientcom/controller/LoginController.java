@@ -41,7 +41,7 @@ public class LoginController {
                 apiClient.connect(serverField.getText());
                 SceneManager.switchScene(serverField, "MainView.fxml", "Annuaire — Utilisateur");
             } catch (Exception e) {
-                SceneManager.alert("Connexion", "Impossible de se connecter : " + e.getMessage(), Alert.AlertType.ERROR);
+                SceneManager.alert("Connexion", "Impossible de se connecter : Serveur Not Found", Alert.AlertType.ERROR);
             }
     }
 
@@ -67,7 +67,7 @@ public class LoginController {
                     SceneManager.alert("Admin", "Mot de passe incorrect.", Alert.AlertType.ERROR);
                 }
             } catch (Exception e) {
-                SceneManager.alert("Connexion", "Erreur : " + e.getMessage(), Alert.AlertType.ERROR);
+                SceneManager.alert("Connexion", "Impossible de se connecter : Serveur Not Found", Alert.AlertType.ERROR);
             }
     }
 

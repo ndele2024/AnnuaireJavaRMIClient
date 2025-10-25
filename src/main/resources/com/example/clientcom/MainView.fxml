@@ -12,116 +12,90 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21" fx:controller="com.example.clientcom.controller.MainController">
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.clientcom.controller.MainController">
 
-    <!-- TOP: barre outils -->
+    <!-- ░░░░░░░░░░░░ TOP : barre outils ░░░░░░░░░░░░ -->
     <top>
-      <HBox>
-         <BorderPane.margin>
-            <Insets bottom="10.0" />
-         </BorderPane.margin>
-         <children>
-              <HBox maxWidth="-Infinity" prefHeight="53.0" prefWidth="783.0" spacing="12" styleClass="toolbar">
-                  <padding>
-                      <Insets bottom="8" left="12" right="12" top="8" />
-                  </padding>
-      
-                  <ImageView fitHeight="28" fitWidth="28" preserveRatio="true">
-                      <image>
-                          <Image url="@../images/icon-user.png" />
-                      </image>
-                  </ImageView>
-      
-                  <TextField fx:id="searchField" prefHeight="26.0" prefWidth="594.0" promptText="Rechercher (nom, prénom, email)…" styleClass="field" HBox.hgrow="ALWAYS" />
-                  <Button maxWidth="-Infinity" onAction="#onSearch" prefHeight="26.0" prefWidth="80.0" styleClass="btn btn-primary" text="Chercher" />
-      
-                  <Separator orientation="VERTICAL" />
-              </HBox>
-            <HBox alignment="CENTER_RIGHT" prefHeight="0.0" prefWidth="594.0">
-               <children>
-                  <Button maxWidth="-Infinity" onAction="#onDisconnect" prefHeight="26.0" prefWidth="80.0" styleClass="btn btn-primary" text="Quitter" />
-               </children>
-               <padding>
-                  <Insets right="30.0" />
-               </padding>
-            </HBox>
-         </children>
-      </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="toolbar">
+            <padding>
+                <Insets bottom="8" left="12" right="12" top="8" />
+            </padding>
+
+            <children>
+                <ImageView fitHeight="28" fitWidth="28" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/icon-user.png" />
+                    </image>
+                </ImageView>
+
+                <TextField fx:id="searchField" promptText="Rechercher (nom, prénom, email)…" styleClass="field" HBox.hgrow="ALWAYS" />
+
+                <Button onAction="#onSearch" styleClass="btn btn-primary" text="Chercher" />
+
+                <Separator orientation="VERTICAL" prefHeight="30" />
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <Button onAction="#onDisconnect" styleClass="btn btn-primary" text="Quitter" />
+            </children>
+        </HBox>
     </top>
-   <bottom>
-      <HBox BorderPane.alignment="CENTER">
-         <children>
-              <VBox spacing="10">
-                  <padding>
-                      <Insets bottom="12" left="12" right="12" top="12" />
-                  </padding>
-      
-                  <TableView fx:id="table" VBox.vgrow="ALWAYS">
-                      <columns>
-                          <TableColumn fx:id="colId" prefWidth="110" text="Matricule" />
-                          <TableColumn fx:id="colNom" prefWidth="140" text="Nom" />
-                          <TableColumn fx:id="colPrenom" prefWidth="140" text="Prénom" />
-                          <TableColumn fx:id="colCategorie" prefWidth="130" text="Catégorie" />
-                          <TableColumn fx:id="colEmail" prefWidth="220" text="Email" />
-                          <TableColumn fx:id="colMatricule" prefWidth="110" text="Matricule" />
-                          <TableColumn fx:id="colPhone" prefWidth="130" text="Téléphone" />
-                          <TableColumn fx:id="colDomaine" prefWidth="160" text="Domaine" />
-                      </columns>
-                  </TableView>
-      
-                  <Label fx:id="statusLabel" style="-fx-text-fill:#6b7a90;" text="" />
-              </VBox>
-            <VBox prefHeight="452.0" prefWidth="323.0">
-               <children>
-                  <Label text="Afficher les Membres par categorie">
-                     <VBox.margin>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="20.0" />
-                     </VBox.margin>
-                  </Label>
-                  <HBox alignment="CENTER">
-                     <children>
-               
-                           <ChoiceBox fx:id="categorieChoice">
-                           <HBox.margin>
-                              <Insets right="20.0" />
-                           </HBox.margin>
-                        </ChoiceBox>
-                           <Button onAction="#onSearchByCategorie" styleClass="btn" text="Afficher">
-                           <HBox.margin>
-                              <Insets left="10.0" />
-                           </HBox.margin>
-                        </Button>
-                     </children>
-                  </HBox>
-                  <Separator prefWidth="200.0">
-                     <VBox.margin>
-                        <Insets bottom="20.0" top="20.0" />
-                     </VBox.margin>
-                  </Separator>
-                  <Label text="Afficher les professeurs dans un domaine">
-                     <VBox.margin>
-                        <Insets bottom="10.0" left="10.0" right="10.0" />
-                     </VBox.margin>
-                  </Label>
-         
-                     <TextField fx:id="domaineField" promptText="Domaine (ex: IA)" styleClass="field">
-                     <VBox.margin>
-                        <Insets bottom="10.0" left="5.0" right="5.0" />
-                     </VBox.margin>
-                  </TextField>
-                  <HBox alignment="CENTER">
-                     <VBox.margin>
-                        <Insets />
-                     </VBox.margin>
-                     <children>
-                           <Button onAction="#onSearchByDomaine" styleClass="btn" text="Afficher" />
-                     </children>
-                  </HBox>
-               </children>
-            </VBox>
-         </children>
-      </HBox>
-   </bottom>
+
+    <!-- ░░░░░░░░░░░░ CENTER : table principale ░░░░░░░░░░░░ -->
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets bottom="10" left="12" right="12" top="10" />
+            </padding>
+
+            <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" prefWidth="110" text="Matricule" />
+                    <TableColumn fx:id="colNom" prefWidth="140" text="Nom" />
+                    <TableColumn fx:id="colPrenom" prefWidth="140" text="Prénom" />
+                    <TableColumn fx:id="colCategorie" prefWidth="130" text="Catégorie" />
+                    <TableColumn fx:id="colEmail" prefWidth="220" text="Email" />
+                    <TableColumn fx:id="colMatricule" prefWidth="110" text="Matricule" />
+                    <TableColumn fx:id="colPhone" prefWidth="130" text="Téléphone" />
+                    <TableColumn fx:id="colDomaine" prefWidth="160" text="Domaine" />
+                </columns>
+            </TableView>
+
+            <Label fx:id="statusLabel" style="-fx-text-fill:#6b7a90;" text="" />
+        </VBox>
+    </center>
+
+    <!-- ░░░░░░░░░░░░ RIGHT : filtres de recherche ░░░░░░░░░░░░ -->
+    <right>
+        <VBox alignment="TOP_CENTER" prefWidth="280" spacing="15">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="100.0" />
+            </padding>
+
+            <Label style="-fx-font-weight: bold;" text="Afficher les membres par catégorie" />
+
+            <HBox alignment="CENTER">
+                <ChoiceBox fx:id="categorieChoice" HBox.hgrow="ALWAYS">
+               <HBox.margin>
+                  <Insets right="20.0" />
+               </HBox.margin></ChoiceBox>
+                <Button onAction="#onSearchByCategorie" styleClass="btn" text="Afficher">
+               <HBox.margin>
+                  <Insets left="10.0" />
+               </HBox.margin></Button>
+            </HBox>
+
+            <Separator prefWidth="200" />
+
+            <Label style="-fx-font-weight: bold;" text="Afficher les professeurs dans un domaine" wrapText="true" />
+
+            <TextField fx:id="domaineField" promptText="Domaine (ex: IA)" styleClass="field" HBox.hgrow="ALWAYS" />
+
+            <Button onAction="#onSearchByDomaine" styleClass="btn" text="Afficher" />
+        </VBox>
+    </right>
+
 </BorderPane>

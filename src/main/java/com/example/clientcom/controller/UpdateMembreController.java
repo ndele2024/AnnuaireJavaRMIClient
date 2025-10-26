@@ -14,6 +14,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.StackPane;
 
 import java.io.IOException;
@@ -96,5 +97,10 @@ public class UpdateMembreController {
         SceneManager.switchScene(searchField, "AdminHomeView.fxml", "Annuaire — Administrateur");
     }
 
-
+    @FXML
+    public void onGoSearch(KeyEvent keyEvent) {
+        if (keyEvent.getCode().getCode() == 10){
+            onSearch();
+        }
+    }
 }

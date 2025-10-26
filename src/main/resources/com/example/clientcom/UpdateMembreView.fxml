@@ -17,7 +17,7 @@
             <padding>
                 <Insets bottom="20.0" left="10.0" right="10.0" top="20.0" />
             </padding>
-            <TextField fx:id="searchField" promptText="Rechercher un membre (nom, prénom, email...)" HBox.hgrow="ALWAYS" />
+            <TextField fx:id="searchField" onKeyReleased="#onGoSearch" promptText="Rechercher un membre (nom, prénom, email...)" HBox.hgrow="ALWAYS" />
             <Button fx:id="searchButton" onAction="#onSearch" text="Rechercher" />
         </HBox>
     </top>

@@ -31,7 +31,7 @@
                     </image>
                 </ImageView>
 
-                <TextField fx:id="searchField" promptText="Rechercher (nom, prénom, email)…" styleClass="field" HBox.hgrow="ALWAYS" />
+                <TextField fx:id="searchField" onKeyReleased="#onGoSearch" promptText="Rechercher (nom, prénom, email)…" styleClass="field" HBox.hgrow="ALWAYS" />
 
                 <Button onAction="#onSearch" styleClass="btn btn-primary" text="Chercher" />
 
@@ -92,7 +92,7 @@
 
             <Label style="-fx-font-weight: bold;" text="Afficher les professeurs dans un domaine" wrapText="true" />
 
-            <TextField fx:id="domaineField" promptText="Domaine (ex: IA)" styleClass="field" HBox.hgrow="ALWAYS" />
+            <TextField fx:id="domaineField" onKeyReleased="#onGetDomain" promptText="Domaine (ex: IA)" styleClass="field" HBox.hgrow="ALWAYS" />
 
             <Button onAction="#onSearchByDomaine" styleClass="btn" text="Afficher" />
         </VBox>

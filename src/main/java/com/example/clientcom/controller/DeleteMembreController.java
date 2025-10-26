@@ -10,6 +10,7 @@ import com.google.gson.reflect.TypeToken;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.KeyEvent;
 
 import java.io.IOException;
 import java.lang.reflect.Type;
@@ -107,5 +108,10 @@ public class DeleteMembreController {
         SceneManager.switchScene(searchField, "AdminHomeView.fxml", "Annuaire — Administrateur");
     }
 
-
+    @FXML
+    public void onGoSearch(KeyEvent keyEvent) {
+        if (keyEvent.getCode().getCode() == 10){
+            onSearch();
+        }
+    }
 }

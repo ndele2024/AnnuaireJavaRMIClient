@@ -32,7 +32,7 @@ public class AddUpdateMembreController {
         // Gestion dynamique du champ matricule selon la catégorie
         categoryComboForm.valueProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal == null) return;
-            if (newVal.equals("Étudiant")) {
+            if (newVal.equals("Etudiant")) {
                 matriculeField.setDisable(false);
                 phoneField.setDisable(true);
                 phoneField.clear();

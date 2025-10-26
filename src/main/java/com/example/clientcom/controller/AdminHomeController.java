@@ -5,12 +5,17 @@ import com.example.clientcom.util.SceneManager;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.control.MenuBar;
 import javafx.scene.layout.StackPane;
+
+import java.io.IOException;
 
 public class AdminHomeController {
 
     @FXML
     private StackPane contentPane;
+    @FXML
+    MenuBar menuBar;
 
     @FXML
     public void initialize() {
@@ -26,23 +31,13 @@ public class AdminHomeController {
     }
 
     @FXML
-    private void onListByCategorie() {
-        loadView("ListCategorieView.fxml");
-    }
-
-    @FXML
-    private void onListByDomaine() {
-        loadView("ListDomaineView.fxml");
-    }
-
-    @FXML
     private void onAddMembre() {
-        loadView("AddUpdateMembreview.fxml");
+        loadView("AddUpdateMembreView.fxml");
     }
 
     @FXML
     private void onEditMembre() {
-        loadView("EditMembreView.fxml");
+        loadUpdateMembreView("UpdateMembreView.fxml");
     }
 
     @FXML
@@ -56,19 +51,9 @@ public class AdminHomeController {
     }
 
     @FXML
-    private void onAddToRedList() {
-        loadView("AddToRedListView.fxml");
-    }
-
-    @FXML
-    private void onRemoveFromRedList() {
-        loadView("RemoveFromRedListView.fxml");
-    }
-
-    @FXML
     private void onLogout() {
         // Retour à la page de connexion
-        //SceneManager.switchScene(contentPane, "LoginView.fxml", "Annuaire UQTR");
+        SceneManager.switchScene(menuBar, "LoginView.fxml", "Annuaire UQTR");
     }
 
 
@@ -82,6 +67,20 @@ public class AdminHomeController {
         } catch (Exception e) {
             e.printStackTrace();
             System.err.println("Erreur chargement de la vue : " + fxmlFile + " → " + e.getMessage());
+        }
+    }
+
+    private void loadUpdateMembreView(String fxmlFile) {
+        try {
+            FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource(fxmlFile));
+            Node view = loader.load();
+
+            UpdateMembreController controller = loader.getController();
+            controller.setParentContentArea(contentPane);
+
+            contentPane.getChildren().setAll(view);
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 }

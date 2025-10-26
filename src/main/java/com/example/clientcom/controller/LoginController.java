@@ -6,6 +6,7 @@ import com.example.clientcom.model.ClientResponse;
 import com.example.clientcom.util.SceneManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.input.KeyEvent;
 
 import java.io.BufferedReader;
 import java.io.InputStream;
@@ -72,11 +73,19 @@ public class LoginController {
     }
 
 
-    public void updatePasswordField() {
+    public void updatePasswordField(KeyEvent keyEvent) {
+        if (keyEvent.getCode().getCode() == 10){
+            onAdminConnect();
+            return;
+        }
         adminPasswordField.setText(adminPasswordViewField.getText());
     }
 
-    public void updateupdatePasswordViewField(){
+    public void updateupdatePasswordViewField(KeyEvent keyEvent) {
+        if (keyEvent.getCode().getCode() == 10){
+            onAdminConnect();
+            return;
+        }
         adminPasswordViewField.setText(adminPasswordField.getText());
     }
 

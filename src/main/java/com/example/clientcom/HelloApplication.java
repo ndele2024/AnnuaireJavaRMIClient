@@ -43,6 +43,7 @@ public class HelloApplication extends Application {
         });
         stage.setTitle("Annuaire Uqtr");
         stage.setScene(scene);
+        stage.setMaximized(true);
         stage.show();
     }
 

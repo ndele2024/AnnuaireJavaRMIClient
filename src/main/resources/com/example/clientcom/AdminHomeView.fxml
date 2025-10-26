@@ -16,11 +16,6 @@
                     <MenuItem text="Accueil" onAction="#onHome" />
                 </Menu>
 
-                <Menu text="Lister les membres">
-                    <MenuItem text="Selon la catégorie" onAction="#onListByCategorie" />
-                    <MenuItem text="Selon le domaine" onAction="#onListByDomaine" />
-                </Menu>
-
                 <Menu text="Gestion des membres">
                     <MenuItem text="Ajouter" onAction="#onAddMembre" />
                     <MenuItem text="Modifier" onAction="#onEditMembre" />
@@ -28,13 +23,11 @@
                 </Menu>
 
                 <Menu text="Liste Rouge">
-                    <MenuItem text="Afficher" onAction="#onRedList" />
-                    <MenuItem text="Ajouter" onAction="#onAddToRedList" />
-                    <MenuItem text="Retirer" onAction="#onRemoveFromRedList" />
+                    <MenuItem text="Gestion Liste Rouge" onAction="#onRedList" />
                 </Menu>
 
                 <Menu text="Quitter">
-                    <MenuItem text="Déconnexion" onAction="#onLogout" />
+                    <MenuItem text="Deconnexion" onAction="#onLogout" />
                 </Menu>
             </menus>
         </MenuBar>

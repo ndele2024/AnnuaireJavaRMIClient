@@ -4,153 +4,83 @@
 <?import javafx.collections.FXCollections?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ButtonBar?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="429.0" prefWidth="674.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <VBox alignment="CENTER" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+<StackPane prefHeight="600" prefWidth="800" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.clientcom.controller.AddUpdateMembreController">
+
+    <VBox alignment="CENTER" maxWidth="600" spacing="15.0">
         <padding>
-            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            <Insets bottom="20" left="20" right="20" top="20" />
         </padding>
-        <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Formulaire Membre" />
-      <VBox alignment="CENTER" VBox.vgrow="ALWAYS">
-         <children>
-              <HBox spacing="10.0">
-                  <VBox>
-                      <children>
-                          <Label prefHeight="19.0" prefWidth="181.0" text="Nom :" />
-                      </children>
-                  </VBox>
-                  <VBox>
-                      <children>
-                          <TextField fx:id="nameField" prefHeight="26.0" prefWidth="354.0" />
-                      </children>
-                  </VBox>
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
-              </HBox>
-              <HBox spacing="10.0">
-                  <VBox>
-                      <children>
-                          <Label prefHeight="19.0" prefWidth="181.0" text="Prénom :" />
-                      </children>
-                  </VBox>
-                  <VBox>
-                      <children>
-                          <TextField fx:id="firstNameField" prefHeight="26.0" prefWidth="354.0" />
-                      </children>
-                  </VBox>
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
-              </HBox>
-              <HBox spacing="10.0">
-                  <VBox>
-                      <children>
-                          <Label prefHeight="19.0" prefWidth="181.0" text="Catégorie :" />
-                      </children>
-                  </VBox>
-                  <VBox>
-                      <children>
-                          <ComboBox fx:id="categoryComboForm" promptText="Sélectionnez">
-                              <items>
-                                  <FXCollections fx:factory="observableArrayList">
-                                      <String fx:value="Professeur" />
-                                      <String fx:value="Auxiliaire d'enseignement" />
-                                      <String fx:value="Étudiant" />
-                                  </FXCollections>
-                              </items>
-                          </ComboBox>
-                      </children>
-                  </VBox>
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
-              </HBox>
-              <HBox spacing="10.0">
-                  <VBox>
-                      <children>
-                          <Label prefHeight="19.0" prefWidth="181.0" text="Matricule (si étudiant) :" />
-                      </children>
-                  </VBox>
-                  <VBox>
-                      <children>
-                          <TextField fx:id="matriculeField" prefHeight="26.0" prefWidth="354.0" />
-                      </children>
-                  </VBox>
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
-              </HBox>
-              <HBox spacing="10.0">
-                  <VBox>
-                      <children>
-                          <Label prefHeight="19.0" prefWidth="181.0" text="Email :" />
-                      </children>
-                  </VBox>
-                  <VBox>
-                      <children>
-                          <TextField fx:id="emailField" prefHeight="26.0" prefWidth="354.0" />
-                      </children>
-                  </VBox>
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
-              </HBox>
-              <HBox spacing="10.0">
-                  <VBox>
-                      <children>
-                          <Label prefHeight="19.0" prefWidth="181.0" text="Téléphone (si prof/aux) :" />
-                      </children>
-                  </VBox>
-                  <VBox>
-                      <children>
-                          <TextField fx:id="phoneField" prefHeight="26.0" prefWidth="354.0" />
-                      </children>
-                  </VBox>
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
-              </HBox>
-              <HBox spacing="10.0">
-                  <VBox>
-                      <children>
-                          <Label prefHeight="19.0" prefWidth="181.0" text="Domaine :" />
-                      </children>
-                  </VBox>
-                  <VBox>
-                      <children>
-                          <TextField fx:id="phoneField1" prefHeight="26.0" prefWidth="354.0" />
-                      </children>
-                  </VBox>
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
-              </HBox>
-         </children>
-      </VBox>
-        <HBox alignment="CENTER" prefHeight="2.0" prefWidth="634.0" spacing="10.0">
-            <Button fx:id="saveButton" alignment="CENTER" cancelButton="true" prefHeight="27.0" prefWidth="94.0" text="Enregistrer" />
-            <ButtonBar prefHeight="40.0" prefWidth="200.0" visible="false">
-                <buttons>
-                    <Button mnemonicParsing="false" text="Button" />
-                </buttons>
-            </ButtonBar>
-            <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0">
-                <children>
-                    <Button fx:id="cancelButton" cancelButton="true" defaultButton="true" styleClass="root" text="Annuler" />
-                </children>
+
+        <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Formulaire Membre" />
+
+        <!-- === FORMULAIRE === -->
+        <VBox alignment="CENTER" prefWidth="100.0" spacing="10.0">
+
+            <HBox spacing="10">
+                <Label prefWidth="150" text="Nom :" />
+                <TextField fx:id="nameField" prefWidth="350" promptText="Entrez le nom..." />
             </HBox>
-         <VBox.margin>
-            <Insets top="10.0" />
-         </VBox.margin>
+
+            <HBox spacing="10">
+                <Label prefWidth="150" text="Prénom :" />
+                <TextField fx:id="firstNameField" prefWidth="350" promptText="Entrez le prénom..." />
+            </HBox>
+
+            <HBox spacing="10">
+                <Label prefWidth="150" text="Catégorie :" />
+                <ComboBox fx:id="categoryComboForm" prefWidth="350" promptText="Sélectionnez une catégorie">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Professeur" />
+                            <String fx:value="Auxilliaire" />
+                            <String fx:value="Etudiant" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </HBox>
+
+            <HBox spacing="10">
+                <Label prefWidth="150" text="Matricule (si étudiant) :" />
+                <TextField fx:id="matriculeField" prefWidth="350" promptText="Ex : U1234567" />
+            </HBox>
+
+            <HBox spacing="10">
+                <Label prefWidth="150" text="Email :" />
+                <TextField fx:id="emailField" prefWidth="350" promptText="exemple@uqtr.ca" />
+            </HBox>
+
+            <HBox spacing="10">
+                <Label prefWidth="150" text="Téléphone (si prof/aux) :" />
+                <TextField fx:id="phoneField" prefWidth="350" promptText="(xxx) xxx-xxxx" />
+            </HBox>
+
+            <HBox spacing="10">
+                <Label prefWidth="150" text="Domaine :" />
+                <TextField fx:id="domainField" prefWidth="350" promptText="Ex : Informatique" />
+            </HBox>
+        </VBox>
+
+        <!-- === BOUTONS === -->
+        <HBox alignment="CENTER" spacing="15">
+            <Button fx:id="saveButton" onAction="#onSave" text="Enregistrer" />
+            <Button fx:id="cancelButton" onAction="#onCancel" text="Annuler" />
         </HBox>
+
         <Label fx:id="errorLabelForm" style="-fx-text-fill: red;" text="" />
+      <HBox layoutX="30.0" layoutY="432.0" spacing="15">
+         <children>
+            <Button fx:id="retour" onAction="#onBack" text="Retour" />
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="20.0" right="10.0" top="10.0" />
+         </padding>
+      </HBox>
     </VBox>
-</AnchorPane>
+</StackPane>

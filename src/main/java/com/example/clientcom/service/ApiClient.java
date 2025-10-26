@@ -1,5 +1,6 @@
 package com.example.clientcom.service;
 
+import com.example.clientcom.model.Membre;
 import com.example.clientcom.model.ClientRequest;
 import com.example.clientcom.model.ClientResponse;
 import com.example.clientcom.model.RequestType;
@@ -8,6 +9,7 @@ import com.google.gson.Gson;
 import java.io.*;
 import java.net.Socket;
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class ApiClient {
@@ -82,6 +84,11 @@ public class ApiClient {
         return make(RequestType.GET, data);
     }
 
+    public ClientRequest getRedList() {
+        Map<String,Object> data = Map.of("op","REDLIST","q", "Red");
+        return make(RequestType.GET, data);
+    }
+
     public ClientRequest postAuth(String pwd) {
         Map<String,Object> data = Map.of("op","AUTH","password", pwd);
         return make(RequestType.POST, data);
@@ -92,28 +99,29 @@ public class ApiClient {
         return make(RequestType.DISCONNECT, data);
     }
 
-    public ClientRequest postAdd(String prenom, String nom, String categorie, String email, String phone, String domaine) {
+    public ClientRequest postAdd(Membre m) {
         Map<String,Object> data = new LinkedHashMap<>();
         data.put("op","ADD");
-        data.put("prenom", prenom);
-        data.put("nom", nom);
-        data.put("categorie", categorie); // ex: PROFESSEUR / ETUDIANT / AUXILLIAIRE
-        data.put("email", email);
-        data.put("phone", phone);
-        data.put("domaine", domaine);
+        data.put("prenom", m.prenomProperty().get());
+        data.put("nom", m.nomProperty().get());
+        data.put("categorie", m.categorieProperty().get().toUpperCase(Locale.ROOT)); // ex: PROFESSEUR / ETUDIANT / AUXILLIAIRE
+        data.put("email", m.emailProperty().get());
+        data.put("matricule", m.matriculeProperty().get());
+        data.put("phone", m.phoneProperty().get());
+        data.put("domaine", m.domaineProperty().get());
         return make(RequestType.POST, data);
     }
 
-    public ClientRequest putUpdate(String id, String prenom, String nom, String categorie, String email, String phone, String domaine) {
+    public ClientRequest putUpdate(Membre m) {
         Map<String,Object> data = new LinkedHashMap<>();
         data.put("op","UPDATE");
-        data.put("id", id);
-        data.put("prenom", prenom);
-        data.put("nom", nom);
-        data.put("categorie", categorie);
-        data.put("email", email);
-        data.put("phone", phone);
-        data.put("domaine", domaine);
+        data.put("id", m.idProperty().get());
+        data.put("prenom", m.prenomProperty().get());
+        data.put("nom", m.nomProperty().get());
+        data.put("categorie", m.categorieProperty().get());
+        data.put("email", m.emailProperty().get());
+        data.put("phone", m.phoneProperty().get());
+        data.put("domaine", m.domaineProperty().get());
         return make(RequestType.PUT, data);
     }
 

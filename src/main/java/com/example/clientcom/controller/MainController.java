@@ -6,17 +6,12 @@ import com.example.clientcom.model.ClientResponse;
 import com.example.clientcom.model.Membre;
 import com.example.clientcom.util.SceneManager;
 import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.io.IOException;
-import java.lang.reflect.Type;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
 
 public class MainController {
 
@@ -27,13 +22,12 @@ public class MainController {
     @FXML private Label statusLabel;
 
     private final Gson gson = new Gson();
-    private final Type listType = new TypeToken<List<Map<String, Object>>>(){}.getType();
 
     private final ApiClient apiClient = ApiClient.getInstance();
 
     @FXML
     public void initialize() {
-        categorieChoice.getItems().addAll("PROFESSEUR", "ETUDIANT", "AUXILIAIRE");
+        categorieChoice.getItems().addAll("PROFESSEUR", "ETUDIANT", "AUXILLIAIRE");
         categorieChoice.getSelectionModel().selectFirst();
 
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
@@ -59,7 +53,7 @@ public class MainController {
                 }
             }
         });
-        sendAndFill(apiClient.getFind(""));
+        SceneManager.sendAndFill(apiClient.getFind(""), statusLabel, gson, table);
     }
 
     @FXML
@@ -67,27 +61,23 @@ public class MainController {
         String q = safe(searchField.getText());
         ClientRequest request = apiClient.getFind(q);
         System.out.println("type :"+request.getType()+"  Data: "+request.getData());
-        sendAndFill(request);
+        SceneManager.sendAndFill(request, statusLabel, gson, table);
     }
 
     @FXML
     private void onSearchByCategorie() { // GET CAT
         String cat = categorieChoice.getValue();
-        sendAndFill(apiClient.getCat(cat));
+        SceneManager.sendAndFill(apiClient.getCat(cat), statusLabel, gson, table);
     }
 
     @FXML
     private void onSearchByDomaine() { // GET DOMAIN (prof uniquement côté serveur)
         String d = safe(domaineField.getText());
-        sendAndFill(apiClient.getDomain(d));
+        SceneManager.sendAndFill(apiClient.getDomain(d), statusLabel, gson, table);
     }
 
 
     private void setStatus(String s) { Platform.runLater(() -> statusLabel.setText(s)); }
-
-    private void setStr(javafx.beans.property.StringProperty prop, Object v) {
-        prop.set(v == null ? "" : String.valueOf(v));
-    }
 
     private String safe(String s) { return (s == null) ? "" : s.trim().replace("\"","\\\""); }
 
@@ -112,49 +102,5 @@ public class MainController {
 
     }
 
-
-    // ——— utils ———
-    private void sendAndFill(ClientRequest req) {
-        try {
-            ClientResponse resp = apiClient.send(req);
-            if (!"OK".equals(resp.getType().toString())) {
-                setStatus("Erreur: " + resp.getData());
-                return;
-            }
-            List<Map<String,Object>> raw = gson.fromJson(resp.getData(), listType);
-            List<Membre> list = new ArrayList<>();
-            for (Map<String,Object> m : raw) {
-                Membre p = new Membre();
-                setStr(p.idProperty(),        m.get("id"));
-                setStr(p.nomProperty(),       m.get("nom"));
-                setStr(p.prenomProperty(),    m.get("prenom"));
-                setStr(p.categorieProperty(), m.get("categorie"));
-                setStr(p.emailProperty(),     m.get("email"));
-                setStr(p.matriculeProperty(), m.get("matricule"));
-                setStr(p.phoneProperty(),     m.get("phone"));
-                setStr(p.domaineProperty(),   m.get("domaine"));
-                Object r = m.get("rouge");
-                p.rougeProperty().set( r instanceof Boolean ? (Boolean) r : false );
-
-                // Si rouge → masque (respect de l'énoncé)
-                if (p.rougeProperty().get()) {
-                    if (p.nomProperty().get() == null) p.nomProperty().set("—");
-                    if (p.prenomProperty().get() == null) p.prenomProperty().set("—");
-                    p.matriculeProperty().set("");
-                    p.categorieProperty().set("[liste rouge]");
-                    p.emailProperty().set("");
-                    p.phoneProperty().set("");
-                    p.domaineProperty().set("");
-                }
-                list.add(p);
-            }
-            Platform.runLater(() -> {
-                table.getItems().setAll(list);
-                setStatus(list.isEmpty() ? "Aucun résultat." : list.size() + " résultat(s).");
-            });
-        } catch (Exception e) {
-            setStatus("Erreur réseau : " + e.getMessage());
-        }
-    }
 
 }

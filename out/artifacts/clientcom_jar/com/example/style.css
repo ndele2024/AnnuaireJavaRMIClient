@@ -1,0 +1,34 @@
+.root {
+    -fx-font-family: "Nunito";
+}
+
+/* Boutons verts par défaut */
+.button {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 5, 0.2, 0, 1);
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+.button:hover {
+    -fx-background-color: #43A047; /* Vert légèrement plus foncé */
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+/* Effet au clic (pressed) */
+.button:pressed {
+    -fx-background-color: #388E3C; /* Vert plus sombre */
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+    -fx-effect: innershadow(gaussian, rgba(0, 0, 0, 0.3), 8, 0.2, 0, 2);
+}
+
+/* Labels par défaut */
+.label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #2e7d32;
+}

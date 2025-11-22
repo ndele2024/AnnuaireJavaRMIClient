@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.clientcom.controller.MainController">
+
+    <!-- ░░░░░░░░░░░░ TOP : barre outils ░░░░░░░░░░░░ -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="toolbar">
+            <padding>
+                <Insets bottom="8" left="12" right="12" top="8" />
+            </padding>
+
+            <children>
+                <ImageView fitHeight="28" fitWidth="28" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/icon-user.png" />
+                    </image>
+                </ImageView>
+
+                <TextField fx:id="searchField" onKeyReleased="#onGoSearch" promptText="Rechercher (nom, prénom, email)…" styleClass="field" HBox.hgrow="ALWAYS" />
+
+                <Button onAction="#onSearch" styleClass="btn btn-primary" text="Chercher" />
+
+                <Separator orientation="VERTICAL" prefHeight="30" />
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <Button onAction="#onDisconnect" styleClass="btn btn-primary" text="Quitter" />
+            </children>
+        </HBox>
+    </top>
+
+    <!-- ░░░░░░░░░░░░ CENTER : table principale ░░░░░░░░░░░░ -->
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets bottom="10" left="12" right="12" top="10" />
+            </padding>
+
+            <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" prefWidth="110" text="Id" />
+                    <TableColumn fx:id="colNom" prefWidth="140" text="Nom" />
+                    <TableColumn fx:id="colPrenom" prefWidth="140" text="Prénom" />
+                    <TableColumn fx:id="colCategorie" prefWidth="130" text="Catégorie" />
+                    <TableColumn fx:id="colEmail" prefWidth="220" text="Email" />
+                    <TableColumn fx:id="colMatricule" prefWidth="110" text="Matricule" />
+                    <TableColumn fx:id="colPhone" prefWidth="130" text="Téléphone" />
+                    <TableColumn fx:id="colDomaine" prefWidth="160" text="Domaine" />
+                </columns>
+            </TableView>
+
+            <Label fx:id="statusLabel" style="-fx-text-fill:#6b7a90;" text="" />
+        </VBox>
+    </center>
+
+    <!-- ░░░░░░░░░░░░ RIGHT : filtres de recherche ░░░░░░░░░░░░ -->
+    <right>
+        <VBox alignment="TOP_CENTER" prefWidth="280" spacing="15">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="100.0" />
+            </padding>
+
+            <Label style="-fx-font-weight: bold;" text="Afficher les membres par catégorie" />
+
+            <HBox alignment="CENTER">
+                <ChoiceBox fx:id="categorieChoice" HBox.hgrow="ALWAYS">
+               <HBox.margin>
+                  <Insets right="20.0" />
+               </HBox.margin></ChoiceBox>
+                <Button onAction="#onSearchByCategorie" styleClass="btn" text="Afficher">
+               <HBox.margin>
+                  <Insets left="10.0" />
+               </HBox.margin></Button>
+            </HBox>
+
+            <Separator prefWidth="200" />
+
+            <Label style="-fx-font-weight: bold;" text="Afficher les professeurs dans un domaine" wrapText="true" />
+
+            <TextField fx:id="domaineField" onKeyReleased="#onGetDomain" promptText="Domaine (ex: IA)" styleClass="field" HBox.hgrow="ALWAYS" />
+
+            <Button onAction="#onSearchByDomaine" styleClass="btn" text="Afficher" />
+        </VBox>
+    </right>
+
+</BorderPane>

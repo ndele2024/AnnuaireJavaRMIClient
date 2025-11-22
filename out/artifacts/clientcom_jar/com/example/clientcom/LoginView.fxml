@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane style="-fx-background-color: linear-gradient(to bottom right, #f5f5f5, #e0e0e0);" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.clientcom.controller.LoginController">
+
+    <!-- Carte centrée -->
+    <BorderPane maxHeight="420" maxWidth="750" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 15, 0, 0, 5);">
+
+        <center>
+            <HBox spacing="0">
+
+                <!-- Partie gauche : logo -->
+                <VBox alignment="CENTER" prefWidth="300" style="-fx-padding: 20;">
+                    <ImageView fitHeight="180" fitWidth="180" preserveRatio="true">
+                        <image>
+                            <Image url="@../images/logo.png" />
+                        </image>
+                    </ImageView>
+                </VBox>
+
+                <!-- Séparateur vertical -->
+                <Pane style="-fx-background-color: #e0e0e0; -fx-pref-width: 1;" />
+
+                <!-- Partie droite : formulaire -->
+                <VBox alignment="CENTER" prefWidth="450" spacing="18">
+                    <padding>
+                        <Insets bottom="30" left="40" right="40" top="30" />
+                    </padding>
+
+                    <Label style="-fx-font-family: 'Nunito Regular'; -fx-font-size: 22px; -fx-text-fill: #333; -fx-font-weight: bold;" text="Bienvenue dans l'annuaire" />
+
+                    <TextField fx:id="serverField" maxWidth="320" promptText="Adresse du serveur (ex: localhost:5000)" style="-fx-font-family: 'Nunito Regular'; -fx-background-radius: 25; -fx-padding: 10; -fx-background-color: #fafafa; -fx-border-color: #ccc; -fx-border-radius: 25;" visible="false" />
+
+                    <Button fx:id="userButton" maxWidth="220" onAction="#onUserConnect" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 25; -fx-font-size: 14px; -fx-cursor: hand;" text="Connexion utilisateur" />
+
+                    <Button fx:id="adminButton" maxWidth="240" onAction="#connectAdmin" style="-fx-background-color: #1E88E5; -fx-text-fill: white; -fx-background-radius: 25; -fx-font-size: 14px; -fx-cursor: hand;" text="Administrateur" />
+               <StackPane>
+                  <children>
+      
+                      <PasswordField fx:id="adminPasswordField" onKeyReleased="#updateupdatePasswordViewField" maxWidth="320" promptText="Mot de passe administrateur" style="-fx-font-family: 'Nunito Regular'; -fx-background-radius: 25; -fx-padding: 10; -fx-background-color: #fafafa; -fx-border-color: #ccc; -fx-border-radius: 25;" visible="false" />
+                     <TextField fx:id="adminPasswordViewField" onKeyReleased="#updatePasswordField" maxHeight="40.0" maxWidth="320.0" visible="false" />
+                  </children>
+               </StackPane>
+               <HBox alignment="CENTER_RIGHT">
+                  <children>
+                     <CheckBox fx:id="viewPassword" onMouseClicked="#viewPass" mnemonicParsing="false" text="Afficher le mot de passe" visible="false" />
+                  </children>
+               </HBox>
+               <Button fx:id="adminButton1" layoutX="116.0" layoutY="197.0" maxWidth="240" onAction="#onAdminConnect" style="-fx-background-color: #1E88E5; -fx-text-fill: white; -fx-background-radius: 25; -fx-font-size: 14px; -fx-cursor: hand;" text="Connexion" visible="false" />
+
+                </VBox>
+            </HBox>
+        </center>
+    </BorderPane>
+</StackPane>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.clientcom.controller.AdminHomeController"
+            prefWidth="900" prefHeight="600">
+
+    <!-- ===== MENU EN HAUT (fixe) ===== -->
+    <top>
+        <MenuBar fx:id="menuBar">
+            <menus>
+                <Menu text="Home">
+                    <MenuItem text="Accueil" onAction="#onHome" />
+                </Menu>
+
+                <Menu text="Gestion des membres">
+                    <MenuItem text="Ajouter" onAction="#onAddMembre" />
+                    <MenuItem text="Modifier" onAction="#onEditMembre" />
+                    <MenuItem text="Supprimer" onAction="#onDeleteMembre" />
+                </Menu>
+
+                <Menu text="Liste Rouge">
+                    <MenuItem text="Gestion Liste Rouge" onAction="#onRedList" />
+                </Menu>
+
+                <Menu text="Paramète compte">
+                    <MenuItem text="Modifier le mot de passe" onAction="#onChangePassword" />
+                    <MenuItem text="Deconnexion" onAction="#onLogout" />
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+
+    <!-- ===== CONTENU DYNAMIQUE ===== -->
+    <center>
+        <StackPane fx:id="contentPane" prefWidth="Infinity" prefHeight="Infinity" />
+    </center>
+
+</BorderPane>

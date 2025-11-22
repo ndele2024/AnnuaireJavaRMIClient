@@ -1,20 +1,15 @@
 package com.example.clientcom.controller;
 
-import com.example.clientcom.model.ClientRequest;
-import com.example.clientcom.model.ClientResponse;
-import com.example.clientcom.model.Membre;
-import com.example.clientcom.service.ApiClient;
+import com.example.clientcom.rmiServive.RmiMembreService;
+import entity.Membre;
+import rmi.IRmiMembreService;
 import com.example.clientcom.util.SceneManager;
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.io.IOException;
-import java.lang.reflect.Type;
-import java.util.List;
-import java.util.Map;
+import java.rmi.RemoteException;
 
 public class RedListController {
 
@@ -26,9 +21,7 @@ public class RedListController {
     @FXML private Button searchButton, addRedList, removeRedList, backButton;
     @FXML private Label statusLabel;
 
-    private final Gson gson = new Gson();
-    private final Type listType = new TypeToken<List<Map<String, Object>>>() {}.getType();
-    private final ApiClient apiClient = ApiClient.getInstance();
+    private final IRmiMembreService rmiMembreService = RmiMembreService.getInstance().getRmiMembreService();
 
     @FXML
     public void initialize() {
@@ -45,18 +38,36 @@ public class RedListController {
         colRedNom.setCellValueFactory(new PropertyValueFactory<>("nom"));
         colRedPrenom.setCellValueFactory(new PropertyValueFactory<>("prenom"));
 
+        // style "liste rouge" : n'affiche que Nom/Prénom, grise la ligne
+        mainTable.setRowFactory(tv -> new TableRow<>() {
+            @Override
+            protected void updateItem(Membre item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setStyle("");
+                } else if (item.isRouge()) {
+                    setStyle("-fx-background-color: #ffecec; -fx-text-fill: #f50606;");
+                } else {
+                    setStyle("");
+                }
+            }
+        });
+
         refreshTables();
     }
 
-    // 🔍 Recherche
+    // Recherche
     @FXML
     private void onSearch() {
         String query = searchField.getText().trim();
-        ClientRequest request = apiClient.getFind(query);
-        SceneManager.sendAndFill(request, statusLabel, gson, mainTable);
+        try {
+            SceneManager.sendAndFill(rmiMembreService.findMembre(query), statusLabel, mainTable);
+        } catch (RemoteException e) {
+            SceneManager.alert("Annuaire", "Impossible de se connecter au serveur.", Alert.AlertType.ERROR);
+        }
     }
 
-    // ➕ Ajouter à la liste rouge
+    // Ajouter à la liste rouge
     @FXML
     private void onAddToRedList() {
         Membre selected = mainTable.getSelectionModel().getSelectedItem();
@@ -65,7 +76,7 @@ public class RedListController {
             return;
         }
 
-        if (selected.rougeProperty().get()){
+        if (selected.isRouge()){
             SceneManager.alert("Operation invalide", "Le membre est déja dans la liste rouge", Alert.AlertType.WARNING);
             return;
         }
@@ -74,13 +85,11 @@ public class RedListController {
             Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
             confirm.setTitle("Confirmation d’ajout");
             confirm.setHeaderText("Ajouter ce membre à la liste rouge ?");
-            confirm.setContentText(selected.nomProperty().get() + " " + selected.prenomProperty().get());
+            confirm.setContentText(selected.getNom() + " " + selected.getPrenom());
 
             if (confirm.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
-                ClientRequest request = apiClient.postRedAdd(selected.idProperty().get());
-                ClientResponse response = apiClient.send(request);
 
-                if (response.getType().toString().equals("OK")) {
+                if (rmiMembreService.addMembreToRedList(selected.getId())) {
                     SceneManager.alert("Succès", "Le membre a été ajouté à la liste rouge.", Alert.AlertType.INFORMATION);
                     refreshTables();
                 } else {
@@ -93,7 +102,7 @@ public class RedListController {
         }
     }
 
-    // ➖ Retirer de la liste rouge
+    // Retirer de la liste rouge
     @FXML
     private void onRemoveFromRedList() {
         Membre selected = redListTable.getSelectionModel().getSelectedItem();
@@ -106,13 +115,11 @@ public class RedListController {
             Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
             confirm.setTitle("Confirmation de retrait");
             confirm.setHeaderText("Retirer ce membre de la liste rouge ?");
-            confirm.setContentText(selected.nomProperty().get() + " " + selected.prenomProperty().get());
+            confirm.setContentText(selected.getNom() + " " + selected.getPrenom());
 
             if (confirm.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
-                ClientRequest request = apiClient.delRedRemove(selected.idProperty().get());
-                ClientResponse response = apiClient.send(request);
 
-                if (response.getType().toString().equals("OK")) {
+                if (rmiMembreService.removeToRedList(selected.getId())) {
                     SceneManager.alert("Succès", "Le membre a été retiré de la liste rouge.", Alert.AlertType.INFORMATION);
                     refreshTables();
                 } else {
@@ -128,11 +135,9 @@ public class RedListController {
     // Actualiser les deux tables
     private void refreshTables() {
         try {
-            ClientRequest requestAll = apiClient.getFind("");
-            SceneManager.sendAndFill(requestAll, statusLabel, gson, mainTable);
+            SceneManager.sendAndFill(rmiMembreService.findMembre(""), statusLabel, mainTable);
 
-            ClientRequest requestRed = apiClient.getRedList();
-            SceneManager.sendAndFill(requestRed, statusLabel, gson, redListTable);
+            SceneManager.sendAndFill(rmiMembreService.getRedListMembre(), statusLabel, redListTable);
 
         } catch (Exception e) {
             statusLabel.setText("Erreur : impossible de charger les données.");
@@ -143,4 +148,5 @@ public class RedListController {
     private void onBack() {
         SceneManager.switchScene(backButton, "AdminHomeView.fxml", "Annuaire — Administrateur");
     }
+
 }

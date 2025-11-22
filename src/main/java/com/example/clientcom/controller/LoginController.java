@@ -1,8 +1,7 @@
 package com.example.clientcom.controller;
 
-import com.example.clientcom.service.ApiClient;
-import com.example.clientcom.model.ClientRequest;
-import com.example.clientcom.model.ClientResponse;
+import com.example.clientcom.rmiServive.RmiMembreService;
+import rmi.IRmiMembreService;
 import com.example.clientcom.util.SceneManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -21,7 +20,6 @@ public class LoginController {
     @FXML private PasswordField adminPasswordField;
     @FXML private Button adminButton1;
 
-    private final ApiClient apiClient = ApiClient.getInstance();
 
     @FXML
     public void initialize() {
@@ -39,7 +37,11 @@ public class LoginController {
     @FXML
     private void onUserConnect() {
             try {
-                apiClient.connect(serverField.getText());
+                IRmiMembreService rmiService = getRmiService();
+                if (rmiService==null){
+                    SceneManager.alert("User", "Impossible de se connecter au serveur.", Alert.AlertType.ERROR);
+                    return;
+                }
                 SceneManager.switchScene(serverField, "MainView.fxml", "Annuaire — Utilisateur");
             } catch (Exception e) {
                 SceneManager.alert("Connexion", "Impossible de se connecter : Serveur Not Found", Alert.AlertType.ERROR);
@@ -57,12 +59,13 @@ public class LoginController {
     private void onAdminConnect() {
         String pwd = adminPasswordField.getText();
             try {
-                apiClient.connect(serverField.getText());
-                // Auth admin
-                ClientRequest req = apiClient.postAuth(pwd);
-                ClientResponse resp = apiClient.send(req);
+                IRmiMembreService rmiService = getRmiService();
+                if (rmiService==null){
+                    SceneManager.alert("Admin", "Impossible de se connecter au serveur.", Alert.AlertType.ERROR);
+                    return;
+                }
 
-                if ("OK".equals(resp.getType().toString()) && "ADMIN".equals(resp.getData())) {
+                if (rmiService.authenticateAdmin(pwd)) {
                     SceneManager.switchScene(serverField, "AdminHomeView.fxml", "Annuaire — Administrateur");
                 } else {
                     SceneManager.alert("Admin", "Mot de passe incorrect.", Alert.AlertType.ERROR);
@@ -99,5 +102,10 @@ public class LoginController {
             adminPasswordViewField.setVisible(false);
         }
     }
+
+    private IRmiMembreService getRmiService() {
+        return RmiMembreService.getInstance().getRmiMembreService();
+    }
+
 
 }

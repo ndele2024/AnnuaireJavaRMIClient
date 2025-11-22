@@ -1,13 +1,13 @@
 package com.example.clientcom.controller;
 
-import com.example.clientcom.model.ClientRequest;
-import com.example.clientcom.model.ClientResponse;
+import com.example.clientcom.rmiServive.RmiMembreService;
+import dto.MembreDto;
+import entity.Categorie;
+import entity.Membre;
+import rmi.IRmiMembreService;
 import com.example.clientcom.util.SceneManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.control.Alert.AlertType;
-import com.example.clientcom.model.Membre;
-import com.example.clientcom.service.ApiClient;
 
 public class AddUpdateMembreController {
 
@@ -23,6 +23,7 @@ public class AddUpdateMembreController {
     @FXML private Button cancelButton;
 
     private Membre membre; // null = ajout, sinon modification
+    private final IRmiMembreService rmiMembreService = RmiMembreService.getInstance().getRmiMembreService();
 
     @FXML
     public void initialize() {
@@ -48,13 +49,13 @@ public class AddUpdateMembreController {
     public void setMembre(Membre membre) {
         this.membre = membre;
         if (membre != null) {
-            nameField.setText(membre.nomProperty().get());
-            firstNameField.setText(membre.prenomProperty().get());
-            categoryComboForm.setValue(membre.categorieProperty().get());
-            matriculeField.setText(membre.matriculeProperty().get());
-            emailField.setText(membre.emailProperty().get());
-            phoneField.setText(membre.phoneProperty().get());
-            domainField.setText(membre.domaineProperty().get());
+            nameField.setText(membre.getNom());
+            firstNameField.setText(membre.getPrenom());
+            categoryComboForm.setValue(membre.getCategorie().toString());
+            matriculeField.setText(membre.getMatricule());
+            emailField.setText(membre.getEmail());
+            phoneField.setText(membre.getPhone());
+            domainField.setText(membre.getDomaine());
         }
     }
 
@@ -70,27 +71,23 @@ public class AddUpdateMembreController {
         }
 
         // Construction de l'objet membre
-        Membre m = new Membre();
-        m.nomProperty().set(nameField.getText());
-        m.prenomProperty().set(firstNameField.getText());
-        m.categorieProperty().set(categoryComboForm.getValue());
-        m.emailProperty().set(emailField.getText());
-        m.phoneProperty().set(phoneField.getText());
-        m.matriculeProperty().set(matriculeField.getText());
-        m.domaineProperty().set(domainField.getText());
-
+        MembreDto m = new MembreDto();
+        m.setNom(nameField.getText());
+        m.setPrenom(firstNameField.getText());
+        m.setCategorie(Categorie.valueOf(categoryComboForm.getValue().toUpperCase()));
+        m.setEmail(emailField.getText());
+        m.setPhone(phoneField.getText());
+        m.setMatricule(matriculeField.getText());
+        m.setDomaine(domainField.getText());
+        boolean result = false;
         try {
-            ClientRequest request;
             if (membre == null) {
-                request = ApiClient.getInstance().postAdd(m);
+                result = rmiMembreService.addMembre(m);
             } else {
-                m.idProperty().set(membre.idProperty().get());
-                request = ApiClient.getInstance().putUpdate(m);
+                result = rmiMembreService.updateMembre(m, membre.getId());
             }
 
-            ClientResponse response = ApiClient.getInstance().send(request);
-
-            if (response.getType().toString().equals("OK")) {
+            if (result) {
                 String msg = "Le membre a été " + (membre == null ? "ajouté" : "modifié") + " avec succès !";
                 SceneManager.alert("Succès", msg, Alert.AlertType.INFORMATION);
                 clearForm();
@@ -124,4 +121,5 @@ public class AddUpdateMembreController {
     private void onBack() {
         SceneManager.switchScene(nameField, "AdminHomeView.fxml", "Annuaire — Administrateur");
     }
+
 }

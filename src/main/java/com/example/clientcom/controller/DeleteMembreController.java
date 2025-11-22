@@ -1,21 +1,16 @@
 package com.example.clientcom.controller;
 
-import com.example.clientcom.model.ClientResponse;
-import com.example.clientcom.model.Membre;
-import com.example.clientcom.model.ClientRequest;
-import com.example.clientcom.service.ApiClient;
+import com.example.clientcom.rmiServive.RmiMembreService;
+import entity.Membre;
+import rmi.IRmiMembreService;
 import com.example.clientcom.util.SceneManager;
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.KeyEvent;
 
 import java.io.IOException;
-import java.lang.reflect.Type;
-import java.util.List;
-import java.util.Map;
+import java.rmi.RemoteException;
 
 public class DeleteMembreController {
 
@@ -23,12 +18,8 @@ public class DeleteMembreController {
     @FXML private Label statusLabel;
     @FXML private TableView<Membre> tableView;
     @FXML private TableColumn<Membre, String> colId, colNom, colPrenom, colCategorie, colEmail, colMatricule, colPhone;
-    @FXML private Button editButton, cancelButton;
 
-    private final Gson gson = new Gson();
-    private final Type listType = new TypeToken<List<Map<String, Object>>>() {}.getType();
-    private final ApiClient apiClient = ApiClient.getInstance();
-
+    private final IRmiMembreService rmiMembreService = RmiMembreService.getInstance().getRmiMembreService();
 
     @FXML
     public void initialize() {
@@ -40,8 +31,26 @@ public class DeleteMembreController {
         colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
         colPhone.setCellValueFactory(new PropertyValueFactory<>("phone"));
 
-        ClientRequest request = apiClient.getFind("");
-        SceneManager.sendAndFill(request, statusLabel, gson, tableView);
+        // style "liste rouge" : n'affiche que Nom/Prénom, grise la ligne
+        tableView.setRowFactory(tv -> new TableRow<>() {
+            @Override
+            protected void updateItem(Membre item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setStyle("");
+                } else if (item.isRouge()) {
+                    setStyle("-fx-background-color: #ffecec; -fx-text-fill: #f50606;");
+                } else {
+                    setStyle("");
+                }
+            }
+        });
+
+        try {
+            SceneManager.sendAndFill(rmiMembreService.findMembre(""), statusLabel, tableView);
+        } catch (RemoteException e) {
+            SceneManager.alert("Annuaire", "Impossible de se connecter au serveur.", Alert.AlertType.ERROR);
+        }
     }
 
     @FXML
@@ -52,9 +61,11 @@ public class DeleteMembreController {
             return;
         }
 
-        ClientRequest request = apiClient.getFind(query);
-
-        SceneManager.sendAndFill(request, statusLabel, gson, tableView);
+        try {
+            SceneManager.sendAndFill(rmiMembreService.findMembre(query), statusLabel, tableView);
+        } catch (RemoteException e) {
+            SceneManager.alert("Annuaire", "Impossible de se connecter au serveur.", Alert.AlertType.ERROR);
+        }
     }
 
     @FXML
@@ -65,7 +76,7 @@ public class DeleteMembreController {
             return;
         }
 
-        if ("Liste rouge".equals(selected.idProperty().get())) {
+        if (selected.isRouge()) {
             SceneManager.alert("Opération invalide", "Le membre est dans la liste rouge, vous ne pouvez pas le supprimer.", Alert.AlertType.ERROR);
             return;
         }
@@ -75,7 +86,7 @@ public class DeleteMembreController {
         confirmAlert.setTitle("Confirmation de suppression");
         confirmAlert.setHeaderText("Supprimer le membre ?");
         confirmAlert.setContentText("Voulez-vous vraiment supprimer le membre : "
-                + selected.nomProperty().get() + " " + selected.prenomProperty().get() + " ?\nCette action est irréversible.");
+                + selected.getNom() + " " + selected.getPrenom() + " ?\nCette action est irréversible.");
 
         ButtonType btnOui = new ButtonType("Oui, supprimer", ButtonBar.ButtonData.OK_DONE);
         ButtonType btnNon = new ButtonType("Annuler", ButtonBar.ButtonData.CANCEL_CLOSE);
@@ -85,13 +96,10 @@ public class DeleteMembreController {
         confirmAlert.showAndWait().ifPresent(response -> {
             if (response == btnOui) {
                 try {
-                    ClientRequest request = apiClient.delDelete(selected.idProperty().get());
-                    ClientResponse apiResponse = apiClient.send(request);
 
-                    if ("OK".equals(apiResponse.getType().toString())) {
+                    if (rmiMembreService.deleteMembre(selected.getId())) {
                         SceneManager.alert("Succès", "Le membre a été supprimé avec succès !", Alert.AlertType.INFORMATION);
-                        ClientRequest refresh = apiClient.getFind("");
-                        SceneManager.sendAndFill(refresh, statusLabel, gson, tableView);
+                        SceneManager.sendAndFill(rmiMembreService.findMembre(""), statusLabel, tableView);
                     } else {
                         SceneManager.alert("Erreur", "Erreur lors de la tentative de suppression.", Alert.AlertType.ERROR);
                     }
@@ -114,4 +122,5 @@ public class DeleteMembreController {
             onSearch();
         }
     }
+
 }

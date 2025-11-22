@@ -1,18 +1,15 @@
 package com.example.clientcom.controller;
 
-import com.example.clientcom.service.ApiClient;
-import com.example.clientcom.model.ClientRequest;
-import com.example.clientcom.model.ClientResponse;
-import com.example.clientcom.model.Membre;
+import com.example.clientcom.rmiServive.RmiMembreService;
+import entity.Membre;
+import rmi.IRmiMembreService;
 import com.example.clientcom.util.SceneManager;
-import com.google.gson.Gson;
-import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.KeyEvent;
 
-import java.io.IOException;
+import java.rmi.RemoteException;
 
 public class MainController {
 
@@ -22,9 +19,7 @@ public class MainController {
     @FXML private TableColumn<Membre,String> colId, colNom, colPrenom, colCategorie, colEmail, colMatricule, colPhone, colDomaine;
     @FXML private Label statusLabel;
 
-    private final Gson gson = new Gson();
-
-    private final ApiClient apiClient = ApiClient.getInstance();
+    private final IRmiMembreService rmiMembreService = RmiMembreService.getInstance().getRmiMembreService();
 
     @FXML
     public void initialize() {
@@ -47,73 +42,59 @@ public class MainController {
                 super.updateItem(item, empty);
                 if (empty || item == null) {
                     setStyle("");
-                } else if (item.rougeProperty().get()) {
-                    setStyle("-fx-background-color: #ffecec; -fx-text-fill: red;");
+                } else if (item.isRouge()) {
+                    setStyle("-fx-background-color: #ffecec; -fx-text-fill: #f50606;");
                 } else {
                     setStyle("");
                 }
             }
         });
-        SceneManager.sendAndFill(apiClient.getFind(""), statusLabel, gson, table);
+
+        try {
+            SceneManager.sendAndFill(rmiMembreService.findMembre(""), statusLabel, table);
+        } catch (RemoteException e) {
+            SceneManager.alert("Annuaire", "Impossible de se connecter au serveur.", Alert.AlertType.ERROR);
+        }
     }
 
     @FXML
-    private void onSearch() { // GET FIND
-        String q = safe(searchField.getText());
-        ClientRequest request = apiClient.getFind(q);
-        System.out.println("type :"+request.getType()+"  Data: "+request.getData());
-        SceneManager.sendAndFill(request, statusLabel, gson, table);
+    private void onSearch() throws RemoteException { // GET FIND
+        String text = safe(searchField.getText());
+        SceneManager.sendAndFill(rmiMembreService.findMembre(text), statusLabel, table);
     }
 
     @FXML
-    private void onSearchByCategorie() { // GET CAT
+    private void onSearchByCategorie() throws RemoteException { // GET CAT
         String cat = categorieChoice.getValue();
-        SceneManager.sendAndFill(apiClient.getCat(cat), statusLabel, gson, table);
+        SceneManager.sendAndFill(rmiMembreService.getByCategorie(cat), statusLabel, table);
     }
 
     @FXML
-    private void onSearchByDomaine() { // GET DOMAIN (prof uniquement côté serveur)
+    private void onSearchByDomaine() throws RemoteException { // GET DOMAIN (prof uniquement côté serveur)
         String d = safe(domaineField.getText());
-        SceneManager.sendAndFill(apiClient.getDomain(d), statusLabel, gson, table);
+        SceneManager.sendAndFill(rmiMembreService.getByBomaine(d), statusLabel, table);
     }
 
-
-    private void setStatus(String s) { Platform.runLater(() -> statusLabel.setText(s)); }
 
     private String safe(String s) { return (s == null) ? "" : s.trim().replace("\"","\\\""); }
 
     public void onDisconnect() {
-        ClientResponse resp;
-        try {
-            ClientRequest request = apiClient.postQuit();
-            System.out.println("type :"+request.getType()+"  Data: "+request.getData());
-            resp = apiClient.send(request);
-            if (!"OK".equals(resp.getType().toString())) {
-                setStatus("Erreur: " + resp.getData());
-                SceneManager.alert("Erreur", "Erreur Deconnexion", Alert.AlertType.ERROR);
-                return;
-            }
 
             SceneManager.switchScene(searchField, "LoginView.fxml", "Annuaire Uqtr");
-
-        } catch (IOException e) {
-            setStatus("Erreur: Deconnexion impossible");
-            SceneManager.alert("Erreur", "Erreur Deconnexion", Alert.AlertType.ERROR);
-        }
-
     }
 
     @FXML
-    public void onGoSearch(KeyEvent keyEvent) {
+    public void onGoSearch(KeyEvent keyEvent) throws RemoteException {
         if (keyEvent.getCode().getCode() == 10){
             onSearch();
         }
     }
 
     @FXML
-    public void onGetDomain(KeyEvent keyEvent) {
+    public void onGetDomain(KeyEvent keyEvent) throws RemoteException {
         if (keyEvent.getCode().getCode() == 10){
             onSearchByDomaine();
         }
     }
+
 }

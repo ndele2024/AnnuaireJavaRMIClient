@@ -26,7 +26,8 @@
                     <MenuItem text="Gestion Liste Rouge" onAction="#onRedList" />
                 </Menu>
 
-                <Menu text="Quitter">
+                <Menu text="Paramète compte">
+                    <MenuItem text="Modifier le mot de passe" onAction="#onChangePassword" />
                     <MenuItem text="Deconnexion" onAction="#onLogout" />
                 </Menu>
             </menus>

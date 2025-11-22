@@ -1,7 +1,7 @@
 package com.example.clientcom.controller;
-
 import com.example.clientcom.HelloApplication;
 import com.example.clientcom.util.SceneManager;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -16,6 +16,7 @@ public class AdminHomeController {
     private StackPane contentPane;
     @FXML
     MenuBar menuBar;
+
 
     @FXML
     public void initialize() {
@@ -56,6 +57,9 @@ public class AdminHomeController {
         SceneManager.switchScene(menuBar, "LoginView.fxml", "Annuaire UQTR");
     }
 
+    public void onChangePassword() {
+        loadView("AdminChangePasswordView.fxml");
+    }
 
     // ===== Méthode utilitaire =====
 
@@ -65,7 +69,7 @@ public class AdminHomeController {
             Node view = loader.load();
             contentPane.getChildren().setAll(view);
         } catch (Exception e) {
-            e.printStackTrace();
+            //e.printStackTrace();
             System.err.println("Erreur chargement de la vue : " + fxmlFile + " → " + e.getMessage());
         }
     }
@@ -77,10 +81,10 @@ public class AdminHomeController {
 
             UpdateMembreController controller = loader.getController();
             controller.setParentContentArea(contentPane);
-
             contentPane.getChildren().setAll(view);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
+
 }
